@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:3000/api/v1
+@adminToken = GANTI_DENGAN_TOKEN_LOGIN_ADMIN
+@productId = 1
+
+### Login akun ADMIN
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.test",
+  "password": "Admin123!"
+}
+
+### Login akun MAHASISWA
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "mahasiswa@example.test",
+  "password": "Mhs12345!"
+}
+
+### Membuat produk (ADMIN)
+POST {{baseUrl}}/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Monitor Demo",
+  "sku": "MON-001",
+  "category": "Komputer",
+  "price": 1750000,
+  "stock": 6,
+  "description": "Monitor untuk pengujian API."
+}
+
+### Daftar produk
+GET {{baseUrl}}/products
+
+### Detail produk
+GET {{baseUrl}}/products/{{productId}}
+
+### Ubah produk (ADMIN)
+PUT {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Monitor Demo Diperbarui",
+  "sku": "MON-001",
+  "category": "Komputer",
+  "price": 1600000,
+  "stock": 5
+}
+
+### Hapus produk (ADMIN), respons 204 tanpa body
+DELETE {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+
+### Request tidak valid (harap 400)
+POST {{baseUrl}}/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "X",
+  "sku": "BAD",
+  "category": "U",
+  "price": -1,
+  "stock": 1,
+  "fieldAsing": true
+}
